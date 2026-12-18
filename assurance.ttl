@@ -1,0 +1,145 @@
+@prefix rdf:   <http://w3.org> .
+@prefix rdfs:  <http://w3.org> .
+@prefix xsd:   <http://w3.org> .
+@prefix foaf:  <urn:vocab:foaf:> .
+@prefix dc:    <urn:vocab:dc:> .
+@prefix assur: <urn:polytech:assurance:> .
+
+assur:Client a rdfs:Class ;
+    rdfs:subClassOf foaf:Person ;
+    rdfs:label "Client"@fr ;
+    rdfs:comment "Personne physique ayant souscrit un contrat d'assurance."@fr .
+
+assur:Expert a rdfs:Class ;
+    rdfs:subClassOf foaf:Person ;
+    rdfs:label "Expert"@fr ;
+    rdfs:comment "Professionnel chargé d'évaluer les dégâts d'un sinistre."@fr .
+
+assur:Contrat a rdfs:Class ;
+    rdfs:label "Contrat"@fr ;
+    rdfs:comment "Contrat d'assurance général."@fr .
+
+assur:ContratAuto a rdfs:Class ;
+    rdfs:subClassOf assur:Contrat ;
+    rdfs:label "Contrat Automobile"@fr .
+
+assur:ContratHabitation a rdfs:Class ;
+    rdfs:subClassOf assur:Contrat ;
+    rdfs:label "Contrat Habitation"@fr .
+
+assur:Sinistre a rdfs:Class ;
+    rdfs:label "Sinistre"@fr ;
+    rdfs:comment "Événement déclenchant une demande d'indemnisation."@fr .
+
+assur:souscritContrat a rdf:Property ;
+    rdfs:domain assur:Client ;
+    rdfs:range assur:Contrat ;
+    rdfs:label "a souscrit le contrat"@fr .
+
+assur:concerneContrat a rdf:Property ;
+    rdfs:domain assur:Sinistre ;
+    rdfs:range assur:Contrat ;
+    rdfs:label "concerne le contrat"@fr .
+
+assur:estEvaluePar a rdf:Property ;
+    rdfs:domain assur:Sinistre ;
+    rdfs:range assur:Expert ;
+    rdfs:label "est évalué par"@fr .
+
+assur:estEvalueEnUrgencePar a rdf:Property ;
+    rdfs:subPropertyOf assur:estEvaluePar ;
+    rdfs:domain assur:Sinistre ;
+    rdfs:range assur:Expert ;
+    rdfs:label "est évalué en urgence par"@fr .
+
+assur:numeroContrat a rdf:Property ;
+    rdfs:domain assur:Contrat ;
+    rdfs:range xsd:string ;
+    rdfs:label "numéro de contrat"@fr .
+
+assur:primeAnnuelle a rdf:Property ;
+    rdfs:domain assur:Contrat ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "prime annuelle en DT"@fr .
+
+assur:montantEstime a rdf:Property ;
+    rdfs:domain assur:Sinistre ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "montant estimé des dégâts en DT"@fr .
+
+assur:dateSinistre a rdf:Property ;
+    rdfs:domain assur:Sinistre ;
+    rdfs:range xsd:string ;
+    rdfs:label "date du sinistre"@fr .
+
+assur:statutSinistre a rdf:Property ;
+    rdfs:domain assur:Sinistre ;
+    rdfs:range xsd:string ;
+    rdfs:label "statut du traitement"@fr .
+
+assur:Client_1 a assur:Client ;
+    foaf:name "Sami Ben Ali" ;
+    foaf:mbox <mailto:sami.benali@email.tn> ;
+    assur:souscritContrat assur:Contrat_101, assur:Contrat_102 .
+
+assur:Client_2 a assur:Client ;
+    foaf:name "Amira Trabelsi" ;
+    foaf:mbox <mailto:amira.trabelsi@email.tn> ;
+    assur:souscritContrat assur:Contrat_103 .
+
+assur:Client_3 a assur:Client ;
+    foaf:name "Youssef Gharbi" ;
+    foaf:mbox <mailto:youssef.gharbi@email.tn> ;
+    assur:souscritContrat assur:Contrat_104 .
+
+assur:Expert_1 a assur:Expert ;
+    foaf:name "Karim Mansour" ;
+    foaf:mbox <mailto:k.mansour@expert-tn.com> .
+
+assur:Expert_2 a assur:Expert ;
+    foaf:name "Leila Ayari" ;
+    foaf:mbox <mailto:l.ayari@expert-tn.com> .
+
+assur:Contrat_101 a assur:ContratAuto ;
+    dc:title "Assurance Auto Tous Risques" ;
+    assur:numeroContrat "AUTO-2026-001" ;
+    assur:primeAnnuelle 1250.50 .
+
+assur:Contrat_102 a assur:ContratHabitation ;
+    dc:title "Assurance Multirisque Habitation" ;
+    assur:numeroContrat "HAB-2026-002" ;
+    assur:primeAnnuelle 480.00 .
+
+assur:Contrat_103 a assur:ContratAuto ;
+    dc:title "Assurance Auto au Tiers" ;
+    assur:numeroContrat "AUTO-2026-003" ;
+    assur:primeAnnuelle 620.00 .
+
+assur:Contrat_104 a assur:ContratHabitation ;
+    dc:title "Assurance Villa & Incendie" ;
+    assur:numeroContrat "HAB-2026-004" ;
+    assur:primeAnnuelle 950.00 .
+
+assur:Sinistre_501 a assur:Sinistre ;
+    dc:title "Collision pare-choc avant" ;
+    assur:concerneContrat assur:Contrat_101 ;
+    assur:estEvaluePar assur:Expert_1 ;
+    assur:montantEstime 2400.00 ;
+    assur:dateSinistre "2026-10-15" ;
+    assur:statutSinistre "Remboursé" .
+
+assur:Sinistre_502 a assur:Sinistre ;
+    dc:title "Dégât des eaux cuisine" ;
+    assur:concerneContrat assur:Contrat_102 ;
+    assur:estEvalueEnUrgencePar assur:Expert_2 ;
+    assur:montantEstime 1850.00 ;
+    assur:dateSinistre "2026-11-02" ;
+    assur:statutSinistre "En cours" .
+
+assur:Sinistre_503 a assur:Sinistre ;
+    dc:title "Bris de glace" ;
+    assur:concerneContrat assur:Contrat_103 ;
+    assur:estEvaluePar assur:Expert_1 ;
+    assur:montantEstime 450.00 ;
+    assur:dateSinistre "2026-11-20" ;
+    assur:statutSinistre "Remboursé" .
